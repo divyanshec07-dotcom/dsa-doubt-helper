@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Doubt</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a10;--panel:#14141d;--text:#fff;--soft:#a7a7b8;--violet:#6d47f5;--line:#ffffff14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);background:#191921;font-weight:600}
+nav a{color:#fff;text-decoration:none;background:var(--violet);padding:8px 16px;border-radius:7px;font-size:14px;font-weight:500}
+main{max-width:900px;margin:auto;padding:0 20px 80px;text-align:center}
+h1{font-weight:500;font-size:clamp(2.3rem,7vw,4rem);line-height:1.12;margin:80px 0 18px;letter-spacing:-.01em}
+.sub{color:var(--soft);font-weight:300;font-size:18px;max-width:50ch;margin:auto}
+.wave{display:block;width:100%;height:190px;fill:none;stroke:url(#g);stroke-width:1.3;filter:drop-shadow(0 0 14px #6d47f5)}
+form{position:relative;display:flex;align-items:center;gap:8px;max-width:620px;margin:-40px auto 0;padding:7px 7px 7px 22px;background:#fff;border-radius:40px;box-shadow:-10px 0 34px #7c4dffaa,10px 0 34px #ff8a6577}
+input{flex:1;min-width:0;border:0;background:none;color:#15151d;font:inherit;padding:8px 0}
+button{font:inherit;cursor:pointer}
+#go{border:0;border-radius:30px;background:var(--violet);color:#fff;padding:9px 20px;font-weight:500}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible,form:focus-within{outline:2px solid #b7a2ff;outline-offset:3px}
+input:focus-visible{outline:0}
+.tries{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.tries button{background:#0d0b1c;color:#e4ddff;border:1px solid #6d47f599;border-radius:8px;padding:8px 14px;font-size:14px}
+.tries button:hover{background:#1b1538}
+#out{margin-top:36px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 60px #6d47f533}
+#answer{margin:0;padding:24px 26px;white-space:pre-wrap}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.meta{padding:16px 26px 20px}
+.meta strong{display:block;font-weight:500}
+.meta a{color:#b7a2ff;font-size:14px}
+.time{background:var(--violet);padding:1px 8px;border-radius:5px;margin-right:10px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:90px;text-align:left;border:1px solid var(--line)}
+.cards div{padding:28px;border:1px solid var(--line);background:radial-gradient(circle at 100% 0,#6d47f540,transparent 65%)}
+.cards h2{font-size:22px;font-weight:600;margin:0 0 8px}
+.cards p{margin:0;color:var(--soft);font-weight:300}
+.cards .wide{grid-column:1/-1;background:radial-gradient(circle at 75% 100%,#a0488a44,transparent 65%)}
+[hidden]{display:none}
+h1{font-family:Sora,system-ui,sans-serif;font-weight:800;font-size:clamp(2.5rem,9vw,5.4rem);letter-spacing:-.045em;line-height:1.08;margin:70px 0 24px}
+h1 span{display:block;padding-bottom:.08em}
+.glow{background:linear-gradient(100deg,#8b6bff,#e879f9 45%,#ff9a76 75%,#8b6bff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #8b5cf688);animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+
+.sub{font-size:19px;color:#c9c6dc}
+.cards{gap:16px;border:0}
+.cards>div{position:relative;overflow:hidden;border:1px solid #ffffff1f;border-radius:20px;background:radial-gradient(circle at 100% 0,#7c4dff66,transparent 60%),#11111b;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cards>div:hover{transform:translateY(-4px);border-color:#a78bfa;box-shadow:0 14px 44px #6d47f55c}
+.cards .wide{background:radial-gradient(circle at 90% 100%,#e8609055,transparent 60%),radial-gradient(circle at 0 0,#6d47f544,transparent 55%),#11111b}
+.ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;font-size:24px;border-radius:50%;background:#ffffff0f;border:1px solid #ffffff33;box-shadow:inset 0 0 18px #8b5cf699,0 0 26px #8b5cf666}
+.cards h2{font-family:Sora,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+.cards .art{padding:0;border:0;background:none;margin-top:24px;min-height:92px;font-size:13px}
+.bar{position:relative;padding-top:44px!important}
+.bar:before,.bar i{content:"";position:absolute;left:0;top:44px;height:6px;width:100%;border-radius:6px;background:#ffffff1f}
+.bar i{width:62%;background:linear-gradient(90deg,#6d47f5,#ff9a76)}
+.bar b{position:absolute;left:62%;top:8px;transform:translateX(-50%);background:var(--violet);padding:2px 10px;border-radius:6px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.chat span{align-self:flex-start;background:#ffffff14;border:1px solid var(--line);padding:6px 12px;border-radius:12px}
+.chat span:first-child{align-self:flex-end;background:#6d47f566}
+@media(prefers-reduced-motion:reduce){.cards>div:hover{transform:none}}
+body{min-height:100vh;background:
+ radial-gradient(ellipse 80% 520px at 50% 240px,#6d47f54d,transparent),
+ radial-gradient(ellipse 70% 600px at 0 75%,#6d47f52e,transparent),
+ radial-gradient(ellipse 70% 600px at 100% 100%,#a0488a2e,transparent),
+ var(--bg)}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+nav{position:sticky;top:14px;z-index:10;max-width:900px;width:calc(100% - 32px);margin:14px auto 0;padding:12px 14px 12px 22px;border:1px solid #ffffff24;border-radius:18px;background:#191924cc;backdrop-filter:blur(12px);box-shadow:0 10px 34px #6d47f533}
+</style>
+<nav><span>DSA Doubt</span><a href="#q">Ask a doubt</a></nav>
+<main>
+ <h1><span>Har DSA doubt ka</span><span class="glow">seedha jawab</span></h1>
+ <p class="sub">Poori lecture dobara mat dekho. Apna doubt likho aur video wahin se chalao jahan woh samjhaya gaya hai.</p>
+ <svg class="wave" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="1000"><stop stop-color="#6d47f5" stop-opacity="0"/><stop offset=".4" stop-color="#8b5cf6"/><stop offset=".75" stop-color="#e3d5ff"/><stop offset="1" stop-color="#6d47f5" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0 120 C200 20 380 230 600 120 S900 40 1000 90"/><path d="M0 127 C200 31 380 225 600 123 S900 50 1000 96"/><path d="M0 134 C200 42 380 220 600 126 S900 60 1000 102"/><path d="M0 141 C200 53 380 215 600 129 S900 70 1000 108"/><path d="M0 148 C200 64 380 210 600 132 S900 80 1000 114"/><path d="M0 155 C200 75 380 205 600 135 S900 90 1000 120"/><path d="M0 162 C200 86 380 200 600 138 S900 100 1000 126"/><path d="M0 169 C200 97 380 195 600 141 S900 110 1000 132"/><path d="M0 176 C200 108 380 190 600 144 S900 120 1000 138"/><path d="M0 183 C200 119 380 185 600 147 S900 130 1000 144"/><path d="M0 190 C200 130 380 180 600 150 S900 140 1000 150"/><path d="M0 197 C200 141 380 175 600 153 S900 150 1000 156"/>
+ </svg>
+ <form id="form">
+  <input id="q" aria-label="Aapka doubt" placeholder="bellman ford kab use karte hain?" minlength="3" maxlength="500" required autocomplete="off">
+  <button id="go">Ask ➤</button>
+ </form>
+ <div class="tries">
+  <button type="button">two pointer kab use karte hain?</button>
+  <button type="button">sliding window kaise pehchane?</button>
+  <button type="button">memoization aur tabulation mein farak?</button>
+ </div>
+ <section id="out" aria-live="polite" hidden>
+  <p id="answer"></p>
+  <div id="video" hidden>
+   <iframe id="player" title="Lecture video" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+   <div class="meta"><strong id="title"></strong><span class="time" id="time"></span><a id="link" target="_blank" rel="noopener">YouTube par kholo</a></div>
+  </div>
+ </section>
+ <div class="cards">
+  <div><span class="ico">⏱</span><h2>Exact timestamp</h2><p>Jawab ke saath video us moment se shuru hota hai.</p>
+   <div class="art bar" aria-hidden="true"><i></i><b>1:03</b></div></div>
+  <div><span class="ico">💬</span><h2>Hinglish mein</h2><p>Jaise dost se poochte ho, waise hi poocho.</p>
+   <div class="art chat" aria-hidden="true"><span>sheet mein kitne patterns hain?</span><span>28 patterns hain.</span></div></div>
+  <div class="wide"><span class="ico">🎯</span><h2>Sirf lectures se jawab</h2><p>Agar videos mein nahi mila, toh andaza lagane ke bajaye saaf bata diya jayega.</p></div>
+ </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("go").disabled = true;
+  $("out").hidden = false;
+  $("video").hidden = true;
+  $("player").removeAttribute("src");
+  $("answer").textContent = "Lectures mein dhoond rahe hain…";
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: $("q").value.trim()})
+    });
+    if (!res.ok) throw new Error();
+    const {answer, source} = await res.json();
+    $("answer").textContent = answer;
+    if (source) show(source);
+  } catch {
+    $("answer").textContent = "Jawab nahi aa paya. Check karo ki server chal raha hai, phir dobara poocho.";
+  }
+  $("go").disabled = false;
+};
+
+function show({title, url}) {
+  const u = new URL(url);
+  const id = u.pathname.slice(1), t = Number(u.searchParams.get("t")) || 0;
+  const pad = n => String(n).padStart(2, "0");
+  $("player").src = `https://www.youtube.com/embed/${id}?start=${t}`;
+  $("title").textContent = title;
+  $("time").textContent = `${Math.floor(t / 60)}:${pad(t % 60)}`;
+  $("link").href = url;
+  $("video").hidden = false;
+}
+
+document.querySelectorAll(".tries button").forEach(b => b.onclick = () => {
+  if ($("go").disabled) return;
+  $("q").value = b.textContent;
+  $("form").requestSubmit();
+});
+</script>
