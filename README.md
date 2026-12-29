@@ -1,15 +1,42 @@
 # DSA Doubt Helper
 
-Ask a DSA doubt in Hinglish and get a short answer, plus the lecture video starting where it is explained.
+**Ask a DSA doubt in Hinglish. Get a short answer and the exact moment in the lecture that explains it.**
 
-## How it works
+Students shouldn't have to scrub through a 60+ hour playlist to clear a one-minute doubt. This is a Retrieval-Augmented Generation (RAG) app that finds that minute for them.
 
-1. Lecture transcripts are split into ~30 second chunks.
-2. Chunks are embedded with `intfloat/multilingual-e5-small` and stored in Qdrant.
-3. Your question is turned into an English search query.
-4. The closest chunks go to an LLM on Groq, which answers only from them.
+![App screenshot](screenshot.png)
 
-**Stack:** Python, FastAPI, Qdrant, sentence-transformers, Groq, plain HTML/CSS/JS.
+## Features
+
+- **Hinglish in, Hinglish out**, even though the transcripts are in English.
+- **Timestamped source:** the video plays on the same page, from the relevant section.
+- **Grounded answers:** the model is told to use only lecture excerpts and to say when it can't find one.
+- **REST API** with input validation and interactive docs at `/docs`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    T[Lecture transcripts] --> C[30s chunks] --> E[E5 embeddings] --> Q[(Qdrant)]
+    U[Hinglish doubt] --> R[Rewrite in English] --> S[Vector search, top 10]
+    Q --> S --> L[LLM on Groq] --> A[Answer and video timestamp]
+```
+
+## Engineering decisions
+
+| Problem | Solution |
+|---|---|
+| Hinglish questions matched English transcripts poorly | Rewrite the doubt as an English query before searching |
+| Links pointed to the wrong section because a line was in two chunks | Removed the overlap and shortened chunks to about 30s |
+| YouTube blocked bulk caption requests | Switched to the playlist creator's published transcripts |
+| A top search hit isn't always the one with the answer | The LLM reports which excerpt it used, and only that one is linked |
+
+**Stack:** Python, FastAPI, Qdrant, sentence-transformers, Groq, HTML/CSS/JS
+
+## Next steps
+
+- An evaluation set of real doubts to measure retrieval accuracy
+- Rate limiting and deployment
 
 ## Setup
 
