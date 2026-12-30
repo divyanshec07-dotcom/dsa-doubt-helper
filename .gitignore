@@ -15,3 +15,5 @@ __pycache__/
 manual/
 creator_transcripts/
 transcripts.jsonl
+
+models/

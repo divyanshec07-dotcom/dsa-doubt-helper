@@ -5,6 +5,8 @@ Docs: http://127.0.0.1:8000/docs
 """
 import os
 import re
+import time
+from collections import deque
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -12,7 +14,7 @@ from fastapi.responses import FileResponse
 from groq import Groq
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
 load_dotenv()
 qdrant = QdrantClient(
@@ -20,7 +22,8 @@ qdrant = QdrantClient(
 )
 groq = Groq(api_key=os.getenv("GROQ_API_KEY"))
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-embedder = SentenceTransformer("intfloat/multilingual-e5-small")
+embedder = TextEmbedding("BAAI/bge-small-en-v1.5", cache_dir="models")
+recent = deque()  # times of recent questions
 
 SYSTEM_PROMPT = """You are a DSA revision helper for students.
 Answer in simple Hinglish written in Roman (English) letters, never Devanagari.
@@ -74,14 +77,20 @@ def health():
 
 @app.post("/ask", response_model=Answer)
 def ask(doubt: Doubt):
+    # Limit for the whole site, to protect the Groq quota
+    now = time.time()
+    while recent and now - recent[0] > 60:
+        recent.popleft()
+    if len(recent) >= 10:
+        raise HTTPException(429, "Too many questions, try again in a minute")
+    recent.append(now)
+
     try:
         search_text = to_english(doubt.question)
         print("searching for:", search_text)
-        vector = embedder.encode(
-            "query: " + search_text, normalize_embeddings=True
-        )
+        vector = next(iter(embedder.query_embed(search_text)))
         points = qdrant.query_points(
-            collection_name="dsa_videos", query=vector.tolist(), limit=10
+            collection_name="dsa_videos_bge", query=vector.tolist(), limit=10
         ).points
         context = "\n\n".join(
             f"Excerpt {n} [{p.payload['title']}]\n{p.payload['text']}"

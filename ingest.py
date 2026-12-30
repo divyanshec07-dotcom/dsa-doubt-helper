@@ -8,26 +8,22 @@ import os
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
-COLLECTION_NAME = "dsa_videos"
-MODEL_NAME = "intfloat/multilingual-e5-small"  # 384 dimensions
+COLLECTION_NAME = "dsa_videos_bge"
+MODEL_NAME = "BAAI/bge-small-en-v1.5"  # 384 dimensions, light
 
 load_dotenv()
 client = QdrantClient(
     url=os.getenv("QDRANT_URL"), api_key=os.getenv("QDRANT_API_KEY")
 )
-model = SentenceTransformer(MODEL_NAME)
+model = TextEmbedding(MODEL_NAME, cache_dir="models")
 
 with open("transcripts.jsonl", encoding="utf-8") as f:
     rows = [json.loads(line) for line in f]
 
-# e5 models expect "passage: " on stored text and "query: " on questions
-vectors = model.encode(
-    ["passage: " + r["text"] for r in rows],
-    normalize_embeddings=True,
-    show_progress_bar=True,
-)
+print(f"Embedding {len(rows)} chunks, please wait...")
+vectors = list(model.embed([r["text"] for r in rows], batch_size=32))
 
 # Rebuild only this project's collection
 if client.collection_exists(COLLECTION_NAME):
@@ -46,8 +42,8 @@ client.upload_points(
 )
 print(f"Stored {len(rows)} chunks")
 
-question = "sheet mein kitne patterns hain?"
-query = model.encode("query: " + question, normalize_embeddings=True)
+question = "how to detect a negative cycle in Bellman-Ford"
+query = next(iter(model.query_embed(question)))
 results = client.query_points(
     collection_name=COLLECTION_NAME, query=query.tolist(), limit=3
 )

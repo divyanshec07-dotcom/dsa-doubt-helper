@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+fastembed
+qdrant-client
+groq
+python-dotenv
