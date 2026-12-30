@@ -4,7 +4,7 @@
 
 Students shouldn't have to scrub through a 60+ hour playlist to clear a one-minute doubt. This is a Retrieval-Augmented Generation (RAG) app that finds that minute for them.
 
-![App screenshot](screenshot.png)
+**[Live demo](https://dsa-doubt-helper.onrender.com)** (free hosting, so the first visit can take about a minute)
 
 ## Features
 
@@ -17,7 +17,7 @@ Students shouldn't have to scrub through a 60+ hour playlist to clear a one-minu
 
 ```mermaid
 flowchart LR
-    T[Lecture transcripts] --> C[30s chunks] --> E[E5 embeddings] --> Q[(Qdrant)]
+    T[Lecture transcripts] --> C[30s chunks] --> E[BGE embeddings] --> Q[(Qdrant)]
     U[Hinglish doubt] --> R[Rewrite in English] --> S[Vector search, top 10]
     Q --> S --> L[LLM on Groq] --> A[Answer and video timestamp]
 ```
@@ -31,12 +31,12 @@ flowchart LR
 | YouTube blocked bulk caption requests | Switched to the playlist creator's published transcripts |
 | A top search hit isn't always the one with the answer | The LLM reports which excerpt it used, and only that one is linked |
 
-**Stack:** Python, FastAPI, Qdrant, sentence-transformers, Groq, HTML/CSS/JS
+**Stack:** Python, FastAPI, Qdrant, FastEmbed, Groq, HTML/CSS/JS
 
 ## Next steps
 
 - An evaluation set of real doubts to measure retrieval accuracy
-- Rate limiting and deployment
+- Per-user rate limiting (today it is one limit for the whole site)
 
 ## Setup
 
